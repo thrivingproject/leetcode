@@ -71,10 +71,10 @@ if __name__ == "__main__":
     t = Tester()
 
     s = "3[a]2[bc]"
-    t.test_expected("aaabcbc", Solution().decodeString(s))
+    t.expect("aaabcbc", Solution().decodeString(s))
 
     s = "3[a2[c]]"
-    t.test_expected("accaccacc", Solution().decodeString(s))
+    t.expect("accaccacc", Solution().decodeString(s))
 
     s = "2[abc]3[cd]ef"
-    t.test_expected("abcabccdcdcdef", Solution().decodeString(s))
+    t.expect("abcabccdcdcdef", Solution().decodeString(s))
