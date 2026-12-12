@@ -41,18 +41,11 @@ class Solution:
             int: number of input characters consumed
         """
         repeat = self.stack.pop()  # Number of times to push substr
-        consumed = 0  # Number of chars input string advanced by
-        first = True  # First pass (for counting n)
-        i = offset  # Copy since we need to reuse offset repeat times
+        start = len(self.chars)  # Where this section's output begins
+        i = offset  # To track how many chars consumed
 
-        while repeat:
-            if i >= len(s) or s[i] == "]":
-                repeat -= 1
-                if first:
-                    consumed = i - offset + 1  # + 1 for the ]
-                    first = False
-                i = offset
-            elif s[i] == "[":
+        while i < len(s):
+            if s[i] == "[":
                 i += 1
             elif s[i].isdigit():
                 i += self.push_number(s, i)  # Number of chars consumed
@@ -60,8 +53,13 @@ class Solution:
             elif s[i].isalpha():
                 self.chars.append(s[i])
                 i += 1
+            elif s[i] == "]":
+                i += 1
+                break
 
-        return consumed
+        # Duplicate decoded substring and return chars consumed
+        self.chars[start:] *= repeat
+        return i - offset
 
     def decodeString(self, s: str) -> str:
         self.stack.append(1)
