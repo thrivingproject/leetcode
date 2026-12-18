@@ -3,8 +3,10 @@ from Tester import Tester
 
 class Solution:
     def simplifyPath(self, path: str) -> str:
+        segs = []  # Container for final path segments
+
+        # Split string at / so we get list of strings without /
         raw_segs = path.split("/")
-        segs = []
         for seg in raw_segs:
             match seg:
                 case "." | "":
