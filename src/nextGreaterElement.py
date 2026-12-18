@@ -3,22 +3,30 @@ from Tester import Tester
 
 class Solution:
     def nextGreaterElement(self, nums1: list[int], nums2: list[int]) -> list[int]:
-        answer = []  # Next greater elements
-        for num in nums1:
-            # Safe cus nums1 is subset of nums2
-            j = nums2.index(num)
+        """Build nexter greater element list for nums2, then for each number in
+        nums2, find the index of that num in nums2, then get the nge from nums2
+        nge list
+        """
+        nums2_mapping = {}  # nums2 num -> index mapping
+        nums2_nge = [-1] * len(nums2)  # Next greater element list for nums2
+        stack = []  # To hold next greater elements
 
-            # Determine the next greater element of nums2[j] in nums2
-            nge = None
-            # Go throught the rest of the numbers in nums2
-            for j2 in range(j + 1, len(nums2)):
-                if nums2[j2] > num:
-                    nge = nums2[j2]
+        # Iterate over nums2 in reverse to build nums2 nge list
+        for i in range(len(nums2) - 1, -1, -1):
+            while stack:
+                # Pop all numbers less than this number
+                if stack[-1] <= nums2[i]:
+                    stack.pop()
+                else:
+                    nums2_nge[i] = stack[-1]
                     break
+            # Always add element to stack so next (previous) number can check it
+            stack.append(nums2[i])
+            # Also build nums2 num to index mapping
+            nums2_mapping[nums2[i]] = i
 
-            #  If there is no next greater element, then the answer for this query is -1.
-            answer.append(nge if nge else -1)
-        return answer
+        # Get index of num in nums2, then get that that numbers next greatest el
+        return [nums2_nge[nums2_mapping[num]] for num in nums1]
 
 
 if __name__ == "__main__":
