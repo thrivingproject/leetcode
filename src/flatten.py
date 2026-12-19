@@ -9,7 +9,7 @@ class TreeNode:
         self.right = right
 
     def __repr__(self) -> str:
-        return str(self.val)
+        return f"TreeNode({self.val})"
 
 
 class Solution:
