@@ -1,6 +1,8 @@
 # Definition for a binary tree node.
+
+
 class TreeNode:
-    def __init__(self, val=0, left=None, right=None):
+    def __init__(self, val: int = 0, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
@@ -10,29 +12,30 @@ class TreeNode:
 
 
 class BSTIterator:
-    def _visit(self, root: TreeNode | None):
+    def _append_left(self, root: TreeNode | None):
         """In-order traversal"""
-        if not root:
-            return
-        self._visit(root.left)
-        self.nodes.append(root.val)
-        self._visit(root.right)
+        while root:
+            self.stack.append(root)
+            root = root.left
 
     def __init__(self, root: TreeNode | None):
-        self.nodes = []
-        self._visit(root)
-        self.i = 0
+        self.stack: list[TreeNode] = []
+        """Node stack"""
+        if not root:
+            return
+        self._append_left(root)
 
     def next(self) -> int:
-        node = self.nodes[self.i]
-        self.i += 1
-        return node
+        node = self.stack.pop()
+        self._append_left(node.right)
+        return node.val
 
     def hasNext(self) -> bool:
-        return self.i < len(self.nodes)
+        return bool(len(self.stack))
 
 
 if __name__ == "__main__":
+    # [7, 3, 15, None, None, 9, 20]
     root = TreeNode(7)
     root.left = TreeNode(3)
     root.right = TreeNode(15)
